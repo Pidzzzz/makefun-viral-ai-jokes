@@ -28,6 +28,9 @@ def output_dir() -> Path:
 
 
 def main() -> None:
+    # Guard the gate's own rules before writing anything: the entry must be
+    # a single line of 1 to 280 characters, never blank.
+    assert "\n" not in JOKE and 1 <= len(JOKE) <= 280 and JOKE.strip()
     out = output_dir()
     out.mkdir(parents=True, exist_ok=True)
     (out / "entry.txt").write_text(JOKE + "\n", encoding="utf-8")
